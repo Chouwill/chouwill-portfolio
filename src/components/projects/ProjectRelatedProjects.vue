@@ -14,14 +14,24 @@ export default {
 			{{ relatedProject.relatedProjectsHeading }}
 		</p>
 
-		<div class="grid grid-cols-1 sm:grid-cols-4 gap-10">
-			<div v-for="item in relatedProject.relatedProjects" :key="item.id">
+		<div class="grid grid-cols-1 sm:grid-cols-3 gap-10">
+			<router-link
+				v-for="item in relatedProject.relatedProjects"
+				:key="item.id"
+				:to="`/projects/${item.id}`"
+				class="rounded-xl cursor-pointer overflow-hidden shadow-md hover:shadow-xl transition-shadow"
+			>
 				<img
 					:src="item.img"
-					class="rounded-xl cursor-pointer"
+					class="rounded-xl w-full h-48 object-cover"
 					:alt="item.title"
 				/>
-			</div>
+				<p
+					class="mt-3 text-center font-general-medium text-ternary-dark dark:text-ternary-light"
+				>
+					{{ item.title }}
+				</p>
+			</router-link>
 		</div>
 	</div>
 </template>

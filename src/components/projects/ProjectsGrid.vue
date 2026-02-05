@@ -56,7 +56,7 @@ export default {
 			<p
 				class="font-general-semibold text-2xl sm:text-5xl font-semibold mb-2 text-ternary-dark dark:text-ternary-light"
 			>
-				{{ projectsHeading }}
+				專案作品
 			</p>
 		</div>
 
@@ -72,7 +72,7 @@ export default {
 					mb-4
 				"
 			>
-				Search projects by title or filter by category
+				搜尋專案或依類別篩選
 			</h3>
 			<div
 				class="
@@ -123,7 +123,7 @@ export default {
 						name="name"
 						type="search"
 						required=""
-						placeholder="Search Projects"
+						placeholder="搜尋專案..."
 						aria-label="Name"
 					/>
 				</div>

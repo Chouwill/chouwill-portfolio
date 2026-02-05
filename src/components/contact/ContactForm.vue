@@ -13,21 +13,21 @@ export default { components: { Button, FormInput, FormTextarea } };
 			<p
 				class="font-general-medium text-primary-dark dark:text-primary-light text-2xl mb-8"
 			>
-				Contact Form
+				聯絡表單
 			</p>
 			<form action="#" class="font-general-regular space-y-7">
-				<FormInput label="Full Name" inputIdentifier="name" />
+				<FormInput label="姓名" inputIdentifier="name" />
 				<FormInput
 					label="Email"
 					inputIdentifier="email"
 					inputType="email"
 				/>
-				<FormInput label="Subject" inputIdentifier="subject" />
-				<FormTextarea label="Message" textareaIdentifier="message" />
+				<FormInput label="主旨" inputIdentifier="subject" />
+				<FormTextarea label="訊息內容" textareaIdentifier="message" />
 
 				<div>
 					<Button
-						title="Send Message"
+						title="送出訊息"
 						class="px-4 py-2.5 text-white tracking-wider bg-indigo-500 hover:bg-indigo-600 focus:ring-1 focus:ring-indigo-900 rounded-lg duration-500"
 						type="submit"
 						aria-label="Send Message"

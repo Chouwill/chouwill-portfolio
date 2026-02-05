@@ -1,6 +1,14 @@
 <script>
+import feather from 'feather-icons';
+
 export default {
 	props: ['singleProjectHeader'],
+	mounted() {
+		feather.replace();
+	},
+	updated() {
+		feather.replace();
+	},
 };
 </script>
 
@@ -12,8 +20,8 @@ export default {
 		>
 			{{ singleProjectHeader.singleProjectTitle }}
 		</p>
-		<div class="flex">
-			<div class="flex items-center mr-10">
+		<div class="flex" v-if="singleProjectHeader.singleProjectDate || singleProjectHeader.singleProjectTag">
+			<div v-if="singleProjectHeader.singleProjectDate" class="flex items-center mr-10">
 				<i
 					data-feather="clock"
 					class="w-4 h-4 text-ternary-dark dark:text-ternary-light"
@@ -23,7 +31,7 @@ export default {
 					>{{ singleProjectHeader.singleProjectDate }}</span
 				>
 			</div>
-			<div class="flex items-center">
+			<div v-if="singleProjectHeader.singleProjectTag" class="flex items-center">
 				<i
 					data-feather="tag"
 					class="w-4 h-4 text-ternary-dark dark:text-ternary-light"

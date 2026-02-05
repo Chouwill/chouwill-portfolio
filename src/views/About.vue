@@ -1,7 +1,8 @@
 <script>
 import AboutMe from '@/components/about/AboutMe';
 import AboutCounter from '@/components/about/AboutCounter';
-import AboutClients from '@/components/about/AboutClients';
+import AboutExperience from '@/components/about/AboutExperience.vue';
+import AboutSkills from '@/components/about/AboutSkills.vue';
 import feather from 'feather-icons';
 
 export default {
@@ -9,7 +10,8 @@ export default {
 	components: {
 		AboutMe,
 		AboutCounter,
-		AboutClients,
+		AboutExperience,
+		AboutSkills,
 	},
 	data: () => {
 		return {};
@@ -34,9 +36,14 @@ export default {
 		<!-- About counter -->
 		<AboutCounter />
 
-		<!-- About counter -->
-		<div class="container mx-auto">
-			<AboutClients />
+		<!-- Skills -->
+		<div class="container mx-auto mt-10 sm:mt-20">
+			<AboutSkills />
+		</div>
+
+		<!-- Work Experience & Education -->
+		<div class="container mx-auto mt-10 sm:mt-20">
+			<AboutExperience />
 		</div>
 	</div>
 </template>

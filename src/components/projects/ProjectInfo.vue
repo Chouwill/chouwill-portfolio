@@ -27,20 +27,21 @@ export default {
 				<ul class="leading-loose">
 					<li
 						v-for="info in projectInfo.companyInfos"
-						:key="info"
+						:key="info.id"
 						class="font-general-regular text-ternary-dark dark:text-ternary-light"
 					>
 						<span>{{ info.title }}: </span>
 						<a
-							href="#"
-							:class="
-								info.title == 'Website' || info.title == 'Phone'
-									? 'hover:underline cursor-pointer'
-									: ''
-							"
-							aria-label="Project Website and Phone"
-							>{{ info.details }}</a
+							v-if="info.title === 'DEMO' || info.title === 'GitHub'"
+							:href="info.details"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="hover:underline cursor-pointer text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300"
+							aria-label="Project Link"
 						>
+							{{ info.details }}
+						</a>
+						<span v-else>{{ info.details }}</span>
 					</li>
 				</ul>
 			</div>
@@ -60,17 +61,21 @@ export default {
 			</div>
 
 			<!-- Single project technologies -->
-			<div class="mb-7">
+			<div class="mb-7" v-if="projectInfo.technologies && projectInfo.technologies[0].techs.length > 0">
 				<p
 					class="font-general-medium text-2xl text-ternary-dark dark:text-ternary-light mb-2"
 				>
 					{{ projectInfo.technologies[0].title }}
 				</p>
-				<p
-					class="font-general-regular text-primary-dark dark:text-ternary-light"
-				>
-					{{ projectInfo.technologies[0].techs.join(', ') }}
-				</p>
+				<div class="flex flex-wrap gap-2">
+					<span
+						v-for="tech in projectInfo.technologies[0].techs"
+						:key="tech"
+						class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 text-sm rounded-md border border-indigo-200 dark:border-indigo-800"
+					>
+						{{ tech }}
+					</span>
+				</div>
 			</div>
 
 			<!-- Single project social sharing -->
@@ -104,13 +109,28 @@ export default {
 			>
 				{{ projectInfo.projectDetailsHeading }}
 			</p>
-			<p
-				v-for="projectDetail in projectInfo.projectDetails"
-				:key="projectDetail.id"
-				class="font-general-regular mb-5 text-lg text-ternary-dark dark:text-ternary-light"
+			<ul
+				v-if="projectInfo.projectDetailsHeading === '功能說明'"
+				class="space-y-3"
 			>
-				{{ projectDetail.details }}
-			</p>
+				<li
+					v-for="projectDetail in projectInfo.projectDetails"
+					:key="projectDetail.id"
+					class="font-general-regular text-lg text-ternary-dark dark:text-ternary-light flex items-start"
+				>
+					<span class="text-indigo-600 dark:text-indigo-400 mr-2">•</span>
+					<span>{{ projectDetail.details }}</span>
+				</li>
+			</ul>
+			<div v-else>
+				<p
+					v-for="projectDetail in projectInfo.projectDetails"
+					:key="projectDetail.id"
+					class="font-general-regular mb-5 text-lg text-ternary-dark dark:text-ternary-light"
+				>
+					{{ projectDetail.details }}
+				</p>
+			</div>
 		</div>
 	</div>
 </template>

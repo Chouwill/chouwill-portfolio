@@ -8,27 +8,24 @@ export default {
 		ContactForm,
 		ContactDetails,
 	},
-	data: () => {
-		return {
-			contacts: [
-				{
-					id: 1,
-					name: 'Your Address, Your City, Your Country',
-					icon: 'map-pin',
-				},
-				{
-					id: 2,
-					name: 'email@domain.com',
-					icon: 'mail',
-				},
-				{
-					id: 3,
-					name: '555 8888 888',
-					icon: 'phone',
-				},
-			],
-		};
-	},
+		data: () => {
+			return {
+				contacts: [
+					{
+						id: 1,
+						name: 'GitHub',
+						icon: 'github',
+						url: 'https://github.com/Chouwill',
+					},
+					{
+						id: 2,
+						name: 'GitHub: https://github.com/Chouwill',
+						icon: 'link',
+						url: 'https://github.com/Chouwill',
+					},
+				],
+			};
+		},
 	mounted() {
 		feather.replace();
 	},

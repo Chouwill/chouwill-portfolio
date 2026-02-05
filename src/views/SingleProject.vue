@@ -4,9 +4,10 @@ import ProjectHeader from '../components/projects/ProjectHeader.vue';
 import ProjectGallery from '../components/projects/ProjectGallery.vue';
 import ProjectInfo from '../components/projects/ProjectInfo.vue';
 import ProjectRelatedProjects from '../components/projects/ProjectRelatedProjects.vue';
+import projects from '../data/projects';
 
 export default {
-	name: 'Projects',
+	name: 'SingleProject',
 	components: {
 		ProjectHeader,
 		ProjectGallery,
@@ -15,159 +16,158 @@ export default {
 	},
 	data: () => {
 		return {
-			singleProjectHeader: {
-				singleProjectTitle: 'Project Management UI',
-				singleProjectDate: 'Jul 26, 2021',
-				singleProjectTag: 'UI / Frontend',
-			},
-			projectImages: [
+			project: null,
+			relatedProjects: [],
+		};
+	},
+	computed: {
+		singleProjectHeader() {
+			if (!this.project) return {};
+			return {
+				singleProjectTitle: this.project.title,
+				singleProjectDate: '',
+				singleProjectTag: this.project.category,
+			};
+		},
+		projectImages() {
+			if (!this.project) return [];
+			return [
 				{
 					id: 1,
-					title: 'Kabul Project Management UI',
-					img: require('@/assets/images/ui-project-1.jpg'),
+					title: this.project.title,
+					img: this.project.img,
 				},
-				{
-					id: 2,
-					title: 'Kabul Project Management UI',
-					img: require('@/assets/images/web-project-2.jpg'),
-				},
-				{
-					id: 3,
-					title: 'Kabul Project Management UI',
-					img: require('@/assets/images/mobile-project-2.jpg'),
-				},
-			],
-			projectInfo: {
-				clientHeading: 'About Client',
+			];
+		},
+		projectInfo() {
+			if (!this.project) return {};
+			return {
+				clientHeading: '專案資訊',
 				companyInfos: [
 					{
 						id: 1,
-						title: 'Name',
-						details: 'Company Ltd',
+						title: '專案名稱',
+						details: this.project.title,
 					},
 					{
 						id: 2,
-						title: 'Services',
-						details: 'UI Design & Frontend Development',
+						title: '類別',
+						details: this.project.category,
 					},
-					{
-						id: 3,
-						title: 'Website',
-						details: 'https://company.com',
-					},
-					{
-						id: 4,
-						title: 'Phone',
-						details: '555 8888 888',
-					},
+					...(this.project.lineId
+						? [
+							{
+								id: 3,
+								title: 'LINE ID',
+								details: this.project.lineId,
+							},
+						]
+						: []),
+					...(this.project.demo
+						? [
+							{
+								id: 4,
+								title: 'DEMO',
+								details: this.project.demo,
+							},
+						]
+						: []),
+					...(this.project.github
+						? [
+							{
+								id: 5,
+								title: 'GitHub',
+								details: this.project.github,
+							},
+						]
+						: []),
 				],
-				objectivesHeading: 'Objective',
-				objectivesDetails:
-					'Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio, natus! Quibusdam enim quod in esse, mollitia molestias incidunt quas ipsa accusamus veniam.',
+				objectivesHeading: '專案簡介',
+				objectivesDetails: this.project.description || '',
 				technologies: [
 					{
-						title: 'Tools & Technologies',
-						techs: [
-							'HTML',
-							'CSS',
-							'JavaScript',
-							'Vue.js',
-							'TailwindCSS',
-							'AdobeXD',
-						],
+						title: '技術與工具',
+						techs: this.project.technologies || [],
 					},
 				],
-				projectDetailsHeading: 'Challenge',
-				projectDetails: [
-					{
-						id: 1,
-						details:
-							'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil vel illum asperiores dignissimos cumque quibusdam et fugiat voluptatem nobis suscipit explicabo, eaque consequatur nesciunt, fugit eligendi corporis laudantium adipisci soluta? Lorem ipsum, dolor sit amet consectetur adipisicing elit. Incidunt totam dolorum, ducimus obcaecati, voluptas facilis molestias nobis ut quam natus similique inventore excepturi optio ipsa deleniti fugit illo. Unde, amet! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum illo necessitatibus perspiciatis! Aperiam perferendis labore temporibus, eos culpa corporis recusandae quas, fuga voluptatibus nesciunt odit libero tenetur neque consequatur ea.',
-					},
-					{
-						id: 2,
-						details:
-							'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil vel illum asperiores dignissimos cumque quibusdam et fugiat voluptatem nobis suscipit explicabo, eaque consequatur nesciunt, fugit eligendi corporis laudantium adipisci soluta?',
-					},
-					{
-						id: 3,
-						details:
-							'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil vel illum asperiores dignissimos cumque quibusdam et fugiat voluptatem nobis suscipit explicabo, eaque consequatur nesciunt, fugit eligendi corporis laudantium adipisci soluta?',
-					},
-					{
-						id: 4,
-						details:
-							'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil vel illum asperiores dignissimos cumque quibusdam et fugiat voluptatem nobis suscipit explicabo, eaque consequatur nesciunt, fugit eligendi corporis laudantium adipisci soluta? Lorem ipsum, dolor sit amet consectetur adipisicing elit. Incidunt totam dolorum, ducimus obcaecati, voluptas facilis molestias nobis ut quam natus similique inventore excepturi optio ipsa deleniti fugit illo. Unde, amet! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum illo necessitatibus perspiciatis! Aperiam perferendis labore temporibus, eos culpa corporis recusandae quas, fuga voluptatibus nesciunt odit libero tenetur neque consequatur ea.',
-					},
-				],
-				socialSharingsHeading: 'Share This',
+				projectDetailsHeading: this.project.features ? '功能說明' : '專案說明',
+				projectDetails: this.project.details
+					? this.project.details.map((detail, index) => ({
+						id: index + 1,
+						details: detail,
+					}))
+					: this.project.features
+					? this.project.features.map((feature, index) => ({
+						id: index + 1,
+						details: feature,
+					}))
+					: this.project.description
+					? [
+						{
+							id: 1,
+							details: this.project.description,
+						},
+					]
+					: [],
+				socialSharingsHeading: '專案連結',
 				socialSharings: [
-					{
-						id: 1,
-						name: 'Twitter',
-						icon: 'twitter',
-						url: 'https://twitter.com/realstoman',
-					},
-					{
-						id: 2,
-						name: 'Instagram',
-						icon: 'instagram',
-						url: 'https://instagram.com/realstoman',
-					},
-					{
-						id: 3,
-						name: 'Facebook',
-						icon: 'facebook',
-						url: 'https://facebook.com/',
-					},
-					{
-						id: 4,
-						name: 'LinkedIn',
-						icon: 'linkedin',
-						url: 'https://linkedin.com/',
-					},
-					{
-						id: 5,
-						name: 'Youtube',
-						icon: 'youtube',
-						url: 'https://www.youtube.com/c/StomanStudio',
-					},
+					...(this.project.demo
+						? [
+							{
+								id: 1,
+								name: 'DEMO',
+								icon: 'external-link',
+								url: this.project.demo,
+							},
+						]
+						: []),
+					...(this.project.github
+						? [
+							{
+								id: 2,
+								name: 'GitHub',
+								icon: 'github',
+								url: this.project.github,
+							},
+						]
+						: []),
 				],
-			},
-			relatedProject: {
-				relatedProjectsHeading: 'Related Projects',
-				relatedProjects: [
-					{
-						id: 1,
-						title: 'Mobile UI',
-						img: require('@/assets/images/mobile-project-1.jpg'),
-					},
-					{
-						id: 2,
-						title: 'Web Application',
-						img: require('@/assets/images/web-project-1.jpg'),
-					},
-					{
-						id: 3,
-						title: 'UI Design',
-						img: require('@/assets/images/ui-project-2.jpg'),
-					},
-					{
-						id: 4,
-						title: 'Kabul Mobile App UI',
-						img: require('@/assets/images/mobile-project-2.jpg'),
-					},
-				],
-			},
-		};
+			};
+		},
+		relatedProject() {
+			return {
+				relatedProjectsHeading: '其他專案',
+				relatedProjects: this.relatedProjects.map((p) => ({
+					id: p.id,
+					title: p.title,
+					img: p.img,
+				})),
+			};
+		},
 	},
 	mounted() {
+		this.loadProject();
 		feather.replace();
 	},
 	updated() {
 		feather.replace();
 	},
-	methods: {},
+	watch: {
+		'$route.params.id'() {
+			this.loadProject();
+		},
+	},
+	methods: {
+		loadProject() {
+			const projectId = parseInt(this.$route.params.id);
+			this.project = projects.find((p) => p.id === projectId);
+			this.relatedProjects = projects.filter((p) => p.id !== projectId).slice(0, 3);
+			
+			if (this.project) {
+				document.title = `周暐洺 - ${this.project.title}`;
+			}
+		},
+	},
 };
 </script>
 
